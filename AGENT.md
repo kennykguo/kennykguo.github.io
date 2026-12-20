@@ -64,7 +64,7 @@ Homepage Layers (Current)
 - Intro layer: text + profile photo at the top.
 - Intro text layer: 1x2 text layer directly under the intro ("Currently" left, "In the past" right), followed by a spacer.
 - Scroll cue layer: 1x1 `section.home-layer.scroll-cue-layer` under the intro text layer. A subtle drifting down-arrow (inline SVG, pure CSS) that links to `#hacker-fab`; holds still for reduced motion.
-- Hacker Fab layers: centered text block with a single image, followed by a 1x2 image layer.
+- Hacker Fab layers: centered text block with a single image, followed by two 1x2 image layers (the second is the lithography stepper: build + UV LED).
 - Meraki layers: centered text block with a single image, followed by three 1x2 image layers.
 - Origami layers: text + single image, followed by a 1x2 image layer.
 - Entropy layers: centered text block with a single image, followed by a 1x2 image layer.
