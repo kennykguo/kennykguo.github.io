@@ -54,67 +54,91 @@
     }
   },
   "Maskless lithography stepper - 3D CAD, optical simulation & mechanical design": {
-    "signature": "b3a93003f65ff813e2edb1894bcbe8c92dfda13e9a3fe449858d40b26dd4c0e6",
-    "count": 4,
+    "signature": "5284f2711ff78a102fe365465297c33ad75bb1e599db88488133f67038521bfe",
+    "count": 6,
     "desktop": {
-      "aspect": 1.99171,
+      "aspect": 1.574167,
       "width": 1000,
-      "height": 502.081107,
+      "height": 635.256814,
       "tiles": {
         "/media/images/lithography-stepper/optics_3d.png": {
           "left": 0,
           "top": 0,
-          "width": 28.358607,
-          "height": 71.544024
+          "width": 27.766344,
+          "height": 55.364543
         },
-        "/media/images/lithography-stepper/optics_3d_chip.png": {
-          "left": 29.158607,
+        "/media/images/lithography-stepper/bench-build.jpg": {
+          "left": 28.566344,
           "top": 0,
-          "width": 32.27721,
-          "height": 47.143686
-        },
-        "/media/images/lithography-stepper/stepper-studio.jpg": {
-          "left": 62.235817,
-          "top": 0,
-          "width": 37.764183,
-          "height": 47.009564
+          "width": 24.414298,
+          "height": 55.09526
         },
         "/media/images/lithography-stepper/cad-parts-7x2.png": {
+          "left": 53.780642,
+          "top": 0,
+          "width": 46.219358,
+          "height": 20.787704
+        },
+        "/media/images/lithography-stepper/uv-led-glow.jpg": {
           "left": 0,
-          "top": 73.137392,
-          "width": 47.205228,
-          "height": 26.862608
+          "top": 56.623876,
+          "width": 26.580365,
+          "height": 43.376124
+        },
+        "/media/images/lithography-stepper/optics_3d_chip.png": {
+          "left": 27.380365,
+          "top": 56.623876,
+          "width": 31.603108,
+          "height": 36.482273
+        },
+        "/media/images/lithography-stepper/stepper-studio.jpg": {
+          "left": 59.783473,
+          "top": 56.623876,
+          "width": 36.975486,
+          "height": 36.378483
         }
       }
     },
     "compact": {
-      "aspect": 4.153172,
+      "aspect": 3.069133,
       "width": 1000,
-      "height": 240.779822,
+      "height": 325.824901,
       "tiles": {
         "/media/images/lithography-stepper/optics_3d.png": {
           "left": 0,
           "top": 0,
-          "width": 19.008933,
-          "height": 100
+          "width": 18.242089,
+          "height": 70.917373
+        },
+        "/media/images/lithography-stepper/bench-build.jpg": {
+          "left": 19.042089,
+          "top": 0,
+          "width": 16.039843,
+          "height": 70.572445
+        },
+        "/media/images/lithography-stepper/uv-led-glow.jpg": {
+          "left": 35.881932,
+          "top": 0,
+          "width": 17.462918,
+          "height": 55.561207
         },
         "/media/images/lithography-stepper/optics_3d_chip.png": {
-          "left": 19.808933,
+          "left": 54.144849,
           "top": 0,
-          "width": 21.635595,
-          "height": 65.894653
+          "width": 20.762788,
+          "height": 46.730757
         },
         "/media/images/lithography-stepper/stepper-studio.jpg": {
-          "left": 42.244528,
+          "left": 75.707637,
           "top": 0,
-          "width": 25.313543,
-          "height": 65.707185
+          "width": 24.292363,
+          "height": 46.59781
         },
         "/media/images/lithography-stepper/cad-parts-7x2.png": {
-          "left": 68.358071,
-          "top": 0,
-          "width": 31.641929,
-          "height": 37.546963
+          "left": 0,
+          "top": 73.37268,
+          "width": 30.365454,
+          "height": 26.62732
         }
       }
     }

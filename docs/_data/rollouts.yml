@@ -43,6 +43,16 @@
       height: 400
       priority: 1
       alt: Fourteen CAD parts for the stepper, arranged in seven columns and two rows.
+    - src: /media/images/lithography-stepper/bench-build.jpg
+      width: 1400
+      height: 2007
+      priority: 3
+      alt: The stepper build on the bench, with the projector boards, light engine, and camera mounted on the aluminum frame.
+    - src: /media/images/lithography-stepper/uv-led-glow.jpg
+      width: 1200
+      height: 1244
+      priority: 2
+      alt: The UV LED board for the stepper glowing violet in a dark room, with all four LEDs lit.
   links:
     - label: GitHub
       url: https://github.com/uofthackerfab/lithography-stepper-3d-cad
