@@ -2273,6 +2273,10 @@ ul.site-nav::before {
   max-width: 880px;
 }
 
+.pretrain-shell {
+  --entry-size-increase: 3px;
+}
+
 .list-shell .reads-intro {
   color: rgba(17, 17, 17, 0.6);
   font-size: 0.95rem;
@@ -2304,7 +2308,7 @@ ul.site-nav::before {
 .list-shell .thought-item::before {
   color: rgba(17, 17, 17, 0.35);
   content: counter(entry, decimal-leading-zero);
-  font-size: 0.75rem;
+  font-size: calc(0.75rem + var(--entry-size-increase, 0px));
   font-variant-numeric: tabular-nums;
 }
 
@@ -2315,7 +2319,7 @@ ul.site-nav::before {
 
 .list-shell .thought-link,
 .list-shell .thought-link:visited {
-  font-size: 1rem;
+  font-size: calc(1rem + var(--entry-size-increase, 0px));
   font-weight: 500;
   line-height: 1.45;
 }
@@ -2344,7 +2348,7 @@ ul.site-nav::before {
 
 .list-shell .thought-source {
   color: rgba(17, 17, 17, 0.55);
-  font-size: 0.8rem;
+  font-size: calc(0.8rem + var(--entry-size-increase, 0px));
   font-variant-numeric: tabular-nums;
   max-width: none;
 }
@@ -2365,7 +2369,7 @@ ul.site-nav::before {
 
 .list-shell .thought-points li {
   color: #2a2a2a;
-  font-size: 0.9rem;
+  font-size: calc(0.9rem + var(--entry-size-increase, 0px));
   line-height: 1.55;
   margin: 0;
   max-width: none;
