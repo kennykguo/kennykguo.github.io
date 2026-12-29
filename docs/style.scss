@@ -777,9 +777,10 @@ nav {
   column-gap: clamp(2rem, 4vw, 3.5rem);
 }
 
-/* Wider than the rest of the stack: reaches up to 7rem past each side so both columns get more room */
+/* Keep the contact details aligned with the left column of the intro notes. */
 @media (min-width: 851px) {
-  .home-layer.text-layer {
+  .home-layer.text-layer,
+  .home-layer.contact-layer {
     margin-inline: unquote("calc(-1 * min(6vw, 7rem))");
   }
 }

@@ -1,12 +1,13 @@
 # Add project entries here. See docs/rollouts/README.md for the fields.
-- title: 400 Gb/s optical transmitter - simulation and wavelength control
+- title: WDM transmitter with 8 microring modulators — sponsored by Lightmatter
   start_date: 2026-11-22
-  description: Building a physics-based simulator of a 400 Gb/s optical transmitter with eight ring resonators. Using it to develop controllers that maintain wavelength lock despite thermal crosstalk and laser drift.
-  media_rows: [2, 2]
-  compact_media_rows: [1, 1, 1, 1]
+  description: Building a physics-based simulator of Lightmatter’s 400 Gb/s transmitter. Using it to develop controllers that keep each ring locked to its laser wavelength despite thermal crosstalk and laser drift.
+  media_rows: [2, 2, 1]
+  compact_media_rows: [1, 1, 1, 1, 1]
   videos:
     - src: /media/videos/optical-transmitter/chip-demo.mp4
       poster: /media/videos/optical-transmitter/chip-demo.jpg
+      preload: auto
       width: 1920
       height: 1080
       priority: 4
@@ -22,6 +23,11 @@
       height: 1104
       priority: 2
       alt: Simulated GDSII layout of the eight microrings and shared waveguide with illustrative wiring, pads and fibre connections.
+    - src: /media/images/optical-transmitter/single-ring-gdsii.svg
+      width: 2350
+      height: 920
+      priority: 2
+      alt: GDSII close-up of one microring between the blue bus and green drop waveguides. The orange heater sits inside the ring. The gold wiring is illustrative.
     - src: /reasoning/adventures-in-a-photonic-wonderland/images/ring-bank.svg
       width: 3264
       height: 1285
@@ -30,6 +36,8 @@
   links:
     - label: Blog
       url: /reasoning/adventures-in-a-photonic-wonderland/
+    - label: Full eight-ring layout
+      url: /media/images/optical-transmitter/eight-ring-gdsii.svg
 
 - title: Hacker Fab - maskless lithography stepper & DC sputtering
   start_date: 2026-11-14
@@ -324,6 +332,15 @@
 - title: Neural network on an FPGA
   start_date: 2024-10-01
   description: Had a crazy idea to build a neural network in Verilog, basically writing the circuit for a model that classifies handwritten digits. This was one of my hardest projects. Learned the hard way that simulation != FPGA. Performs inference on MNIST in under 0.53 MB of total FPGA memory.
+  media_rows: [2, 2]
+  compact_media_rows: [1, 1, 2]
+  videos:
+    - src: /media/videos/veri-nn-demo.mp4
+      poster: /media/videos/veri-nn-demo.jpg
+      width: 1280
+      height: 720
+      priority: 4
+      alt: A 1 is drawn on the monitor. The FPGA classifies the digit and shows 1 on its rightmost seven-segment display.
   images:
     - src: /media/images/veri-nn-digit-8.jpg
       width: 2400
