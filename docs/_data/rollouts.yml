@@ -2,60 +2,104 @@
 - title: 400 Gb/s optical transmitter - simulation and wavelength control
   start_date: 2026-11-22
   description: Building a physics-based simulator of a 400 Gb/s optical transmitter with eight ring resonators. Using it to develop controllers that maintain wavelength lock despite thermal crosstalk and laser drift.
+  media_rows: [2, 2]
+  compact_media_rows: [1, 1, 1, 1]
+  videos:
+    - src: /media/videos/optical-transmitter/chip-demo.mp4
+      poster: /media/videos/optical-transmitter/chip-demo.jpg
+      width: 1920
+      height: 1080
+      priority: 4
+      alt: Transmitter demo following light from the fibre into the eight rings and showing a heater switching on and off.
   images:
-    - src: /media/images/optical-transmitter/ring-model.png
-      width: 1383
-      height: 1035
-      alt: Hand-drawn ring resonator model showing two couplers, clockwise and counterclockwise fields, backscattering, and four ports.
-    - src: /media/images/optical-transmitter/eight-ring-simulation.png
-      width: 1497
-      height: 425
-      alt: Eight-ring transmitter simulation showing monitor photodiodes, drivers, and a thermal disturbance beside the first ring.
-    - src: /media/images/optical-transmitter/eight-ring-cad.png
-      width: 3840
+    - src: /media/images/optical-transmitter/thermal-overlay.webp
+      width: 2560
       height: 1600
-      alt: CAD view of eight ring resonators arranged along a shared optical waveguide.
+      priority: 3
+      alt: Heat overlay from the 3D viewer 2.4 ms into a cold start. Heat spreads from the second microring towards its cooler neighbours.
+    - src: /media/images/optical-transmitter/eight-ring-gdsii.svg
+      width: 3150
+      height: 1104
+      priority: 2
+      alt: Simulated GDSII layout of the eight microrings and shared waveguide with illustrative wiring, pads and fibre connections.
+    - src: /reasoning/adventures-in-a-photonic-wonderland/images/ring-bank.svg
+      width: 3264
+      height: 1285
+      priority: 1
+      alt: Excalidraw schematic of the full transmitter showing all eight wavelengths and a close-up of ring D with its driver, monitor feedback and thermal paths.
   links:
     - label: Blog
       url: /reasoning/adventures-in-a-photonic-wonderland/
 
-- title: Maskless lithography stepper - 3D CAD, optical simulation & mechanical design
+- title: Hacker Fab - maskless lithography stepper & DC sputtering
   start_date: 2026-11-14
-  description: Designing a complete maskless lithography stepper targeting <1 µm features, with 10× projection optics and a micro-manipulator stage.
+  description: Designing a maskless lithography stepper with 10× projection optics to print features smaller than 1 µm. I modelled two ways to move the chip under the objective. Design A uses a six-rod micro-manipulator and design B motorizes the micrometers on an XYZ stage. The grey cylinder is an early CAD model of a separate DC sputtering chamber (design C).
+  media_rows: [4, 4, 6]
+  compact_media_rows: [2, 2, 2, 2, 2, 2, 2]
   images:
-    - src: /media/images/lithography-stepper/stepper-studio.jpg
+    - src: /media/images/lithography-stepper/stage-a-front-left.jpg
+      width: 1920
+      height: 1500
+      alt: Stepper design A from the front left, with the gold micro-manipulator under the objective.
+    - src: /media/images/lithography-stepper/stage-a-rear-left.jpg
+      width: 1920
+      height: 1500
+      alt: Design A from the rear left, showing the camera and projector boards behind the stage.
+    - src: /media/images/lithography-stepper/stage-a-detail.jpg
       width: 1920
       height: 1200
-      priority: 3
-      alt: Full CAD assembly of the lithography stepper, showing the projector, microscope objective, gold micro-manipulator stage, and aluminum frame.
-    - src: /media/images/lithography-stepper/optics_3d_chip.png
-      width: 1500
-      height: 1100
-      priority: 2
-      alt: Close-up of the two projected mirrors on the chip, with coloured rays converging at their corners.
-    - src: /media/images/lithography-stepper/optics_3d.png
-      width: 1500
-      height: 1900
-      priority: 4
-      alt: View 1 of two mirrors, showing their light paths through the objective to the chip and camera.
-    - src: /media/images/lithography-stepper/cad-parts-7x2.png
-      width: 1400
-      height: 400
-      priority: 1
-      alt: Fourteen CAD parts for the stepper, arranged in seven columns and two rows.
+      alt: Close-up of the rods supporting the chip platform in design A.
+    - src: /media/images/lithography-stepper/cad-parts-v2.webp
+      width: 1600
+      height: 1200
+      alt: Sixteen updated stepper parts including the optics mounts, tube clamp, chip holder and ball joint plate.
+    - src: /media/images/lithography-stepper/stage-b-front-left.jpg
+      width: 1920
+      height: 1500
+      alt: Stepper design B from the front left, with the motorized XYZ stage on a blue riser.
+    - src: /media/images/lithography-stepper/stage-b-rear-right.jpg
+      width: 1920
+      height: 1500
+      alt: Design B from the rear right, showing the motor mounts and the camera behind the frame.
+    - src: /media/images/lithography-stepper/stage-b-detail.png
+      width: 1600
+      height: 1300
+      alt: Close-up of the motorized micrometers and chip holder in design B.
+    - src: /media/images/lithography-stepper/stage-b-parts-v2.webp
+      width: 1600
+      height: 1200
+      alt: All eleven printable parts for design B, including the riser, motor mounts, micrometer couplings and gauge.
+    - src: /media/images/dc-sputtering/design-c-front-right.png
+      width: 1600
+      height: 1500
+      alt: DC sputtering design C from the front right, showing the chamber window and side ports.
+    - src: /media/images/dc-sputtering/design-c-cutaway.png
+      width: 1600
+      height: 1500
+      alt: Cutaway of the design C sputtering chamber showing the cathode below the chip holder.
     - src: /media/images/lithography-stepper/bench-build.jpg
       width: 1400
       height: 2007
-      priority: 3
       alt: The stepper build on the bench, with the projector boards, light engine, and camera mounted on the aluminum frame.
     - src: /media/images/lithography-stepper/uv-led-glow.jpg
       width: 1200
       height: 1244
-      priority: 2
       alt: The UV LED board for the stepper glowing violet in a dark room, with all four LEDs lit.
+    - src: /media/images/lithography-stepper/optics_3d.png
+      width: 1500
+      height: 1900
+      alt: Light paths from two projector mirrors through the optics to the chip and camera.
+    - src: /media/images/lithography-stepper/optics_3d_chip.png
+      width: 1500
+      height: 1100
+      alt: Close-up of the two projected mirrors on the chip, with coloured rays converging at their corners.
   links:
-    - label: GitHub
+    - label: Design A CAD
       url: https://github.com/uofthackerfab/lithography-stepper-3d-cad
+    - label: Design B CAD
+      url: https://github.com/uofthackerfab/lithography-stepper-3d-cad/tree/main/xyz_stage
+    - label: Sputtering CAD
+      url: https://github.com/uofthackerfab/dc-sputtering
     - label: Hacker Fab
       url: https://hackerfab.ca
 

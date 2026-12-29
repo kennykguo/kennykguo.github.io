@@ -38,17 +38,10 @@
 document.addEventListener('DOMContentLoaded', function() {
   console.log('Setting up gallery modal...');
   
-  // Set all videos to slow motion (0.5x speed)
-  const allVideos = document.querySelectorAll('video');
-  allVideos.forEach(video => {
-    video.playbackRate = 0.5;
-  });
-
   // Hover-to-play tiles: paused until the pointer is over them
   document.querySelectorAll('.gallery-item.hover-play video').forEach(video => {
     const tile = video.closest('.gallery-item');
     tile.addEventListener('mouseenter', () => {
-      video.playbackRate = 0.5;
       video.play().catch(() => {});
     });
     tile.addEventListener('mouseleave', () => video.pause());
@@ -99,7 +92,6 @@ document.addEventListener('DOMContentLoaded', function() {
         modalVideo.src = source.src;
       }
       modalVideo.style.display = 'block';
-      modalVideo.playbackRate = 0.5; // Set modal video to slow motion too
       modalVideo.play().catch(e => {});
     }
     

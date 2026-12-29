@@ -367,18 +367,38 @@ figure {
 
 /* Keep navigation and page titles independent of each page's content width. */
 .site-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.5rem;
   justify-self: center;
   width: 100vw;
   max-width: 1440px;
-  padding: 20px calc(6vw + 40px) 0 6vw;
+  padding: 20px clamp(2rem, calc(20vw - 8rem), 8rem) 1.5rem 2rem;
   position: relative;
   z-index: 2;
 }
 
 .site-header > h1 {
+  order: -1;
+  margin: 0;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 400;
   line-height: 1.15;
+}
+
+.site-header > nav > br {
+  display: none;
+}
+
+@media (min-width: 851px) {
+  .site-header nav ul.site-nav {
+    gap: clamp(0.75rem, calc(6vw - 2.5rem), 2rem);
+
+    a {
+      font-size: clamp(1rem, 1.75vw, 1.4rem);
+    }
+  }
 }
 
 @media (max-width: 850px) {
@@ -673,6 +693,11 @@ nav {
   border-radius: 0;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
   display: block;
+}
+
+.home-layer.stepper-cad img {
+  object-fit: contain;
+  background: white;
 }
 
 .layer-gallery {

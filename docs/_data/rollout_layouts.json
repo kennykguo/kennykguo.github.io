@@ -1,144 +1,252 @@
 {
   "400 Gb/s optical transmitter - simulation and wavelength control": {
-    "signature": "4ead3000c29d44659f18f32997035f0ec9d802cd635c25b2fb2d9ce6d4fd700f",
-    "count": 3,
+    "signature": "bc601bedaa7ca1b8945d47e84606c92d3819d44a0d6ea5ef84744a077f760cb9",
+    "count": 4,
     "desktop": {
-      "aspect": 1.920769,
+      "aspect": 2.059245,
       "width": 1000,
-      "height": 520.624785,
+      "height": 485.614807,
       "tiles": {
-        "/media/images/optical-transmitter/ring-model.png": {
+        "/media/videos/optical-transmitter/chip-demo.mp4": {
           "left": 0,
           "top": 0,
-          "width": 42.389814,
-          "height": 60.93332
+          "width": 52.210526,
+          "height": 60.476783
         },
-        "/media/images/optical-transmitter/eight-ring-cad.png": {
-          "left": 43.189814,
+        "/media/images/optical-transmitter/thermal-overlay.webp": {
+          "left": 53.010526,
           "top": 0,
-          "width": 56.810186,
-          "height": 45.466354
+          "width": 46.989474,
+          "height": 60.476783
         },
-        "/media/images/optical-transmitter/eight-ring-simulation.png": {
+        "/media/images/optical-transmitter/eight-ring-gdsii.svg": {
           "left": 0,
-          "top": 62.469935,
-          "width": 68.823543,
-          "height": 37.530065
+          "top": 62.124179,
+          "width": 52.480197,
+          "height": 37.875821
+        },
+        "/reasoning/adventures-in-a-photonic-wonderland/images/ring-bank.svg": {
+          "left": 53.280197,
+          "top": 62.124179,
+          "width": 46.719803,
+          "height": 37.875821
         }
       }
     },
     "compact": {
-      "aspect": 2.243838,
-      "width": 942.411839,
-      "height": 420,
+      "aspect": 0.511335,
+      "width": 1000,
+      "height": 1955.664916,
       "tiles": {
-        "/media/images/optical-transmitter/ring-model.png": {
+        "/media/videos/optical-transmitter/chip-demo.mp4": {
           "left": 0,
           "top": 0,
-          "width": 33.45437,
-          "height": 56.177508
+          "width": 100,
+          "height": 28.762596
         },
-        "/media/images/optical-transmitter/eight-ring-cad.png": {
+        "/media/images/optical-transmitter/thermal-overlay.webp": {
           "left": 0,
-          "top": 58.082269,
-          "width": 44.83504,
-          "height": 41.917731
+          "top": 29.171664,
+          "width": 100,
+          "height": 31.95844
         },
-        "/media/images/optical-transmitter/eight-ring-simulation.png": {
-          "left": 45.683926,
-          "top": 58.082269,
-          "width": 54.316074,
-          "height": 34.600864
+        "/media/images/optical-transmitter/eight-ring-gdsii.svg": {
+          "left": 0,
+          "top": 61.539172,
+          "width": 100,
+          "height": 17.921076
+        },
+        "/reasoning/adventures-in-a-photonic-wonderland/images/ring-bank.svg": {
+          "left": 0,
+          "top": 79.869316,
+          "width": 100,
+          "height": 20.130684
         }
       }
     }
   },
-  "Maskless lithography stepper - 3D CAD, optical simulation & mechanical design": {
-    "signature": "5284f2711ff78a102fe365465297c33ad75bb1e599db88488133f67038521bfe",
-    "count": 6,
+  "Hacker Fab - maskless lithography stepper & DC sputtering": {
+    "signature": "60d14bc33b5a39494cd7fb5d95e1be4224e7a7a75fbce43cecd6f19012c75457",
+    "count": 14,
     "desktop": {
-      "aspect": 1.574167,
+      "aspect": 1.8331,
       "width": 1000,
-      "height": 635.256814,
+      "height": 545.523919,
       "tiles": {
-        "/media/images/lithography-stepper/optics_3d.png": {
+        "/media/images/lithography-stepper/stage-a-front-left.jpg": {
           "left": 0,
           "top": 0,
-          "width": 27.766344,
-          "height": 55.364543
+          "width": 22.741748,
+          "height": 32.568673
+        },
+        "/media/images/lithography-stepper/stage-a-rear-left.jpg": {
+          "left": 23.541748,
+          "top": 0,
+          "width": 22.741748,
+          "height": 32.568673
+        },
+        "/media/images/lithography-stepper/stage-a-detail.jpg": {
+          "left": 47.083495,
+          "top": 0,
+          "width": 28.427184,
+          "height": 32.568673
+        },
+        "/media/images/lithography-stepper/cad-parts-v2.webp": {
+          "left": 76.31068,
+          "top": 0,
+          "width": 23.68932,
+          "height": 32.568673
+        },
+        "/media/images/lithography-stepper/stage-b-front-left.jpg": {
+          "left": 0,
+          "top": 34.035153,
+          "width": 24.380464,
+          "height": 34.915495
+        },
+        "/media/images/lithography-stepper/stage-b-rear-right.jpg": {
+          "left": 25.180464,
+          "top": 34.035153,
+          "width": 24.380464,
+          "height": 34.915495
+        },
+        "/media/images/lithography-stepper/stage-b-detail.png": {
+          "left": 50.360929,
+          "top": 34.035153,
+          "width": 23.442754,
+          "height": 34.915495
+        },
+        "/media/images/lithography-stepper/stage-b-parts-v2.webp": {
+          "left": 74.603683,
+          "top": 34.035153,
+          "width": 25.396317,
+          "height": 34.915495
+        },
+        "/media/images/dc-sputtering/design-c-front-right.png": {
+          "left": 0,
+          "top": 70.417129,
+          "width": 17.214041,
+          "height": 29.582871
+        },
+        "/media/images/dc-sputtering/design-c-cutaway.png": {
+          "left": 18.014041,
+          "top": 70.417129,
+          "width": 17.214041,
+          "height": 29.582871
         },
         "/media/images/lithography-stepper/bench-build.jpg": {
-          "left": 28.566344,
-          "top": 0,
-          "width": 24.414298,
-          "height": 55.09526
-        },
-        "/media/images/lithography-stepper/cad-parts-7x2.png": {
-          "left": 53.780642,
-          "top": 0,
-          "width": 46.219358,
-          "height": 20.787704
+          "left": 36.028083,
+          "top": 70.417129,
+          "width": 11.257314,
+          "height": 29.582871
         },
         "/media/images/lithography-stepper/uv-led-glow.jpg": {
-          "left": 0,
-          "top": 56.623876,
-          "width": 26.580365,
-          "height": 43.376124
+          "left": 48.085397,
+          "top": 70.417129,
+          "width": 15.567361,
+          "height": 29.582871
+        },
+        "/media/images/lithography-stepper/optics_3d.png": {
+          "left": 64.452757,
+          "top": 70.417129,
+          "width": 12.740656,
+          "height": 29.582871
         },
         "/media/images/lithography-stepper/optics_3d_chip.png": {
-          "left": 27.380365,
-          "top": 56.623876,
-          "width": 31.603108,
-          "height": 36.482273
-        },
-        "/media/images/lithography-stepper/stepper-studio.jpg": {
-          "left": 59.783473,
-          "top": 56.623876,
-          "width": 36.975486,
-          "height": 36.378483
+          "left": 77.993413,
+          "top": 70.417129,
+          "width": 22.006587,
+          "height": 29.582871
         }
       }
     },
     "compact": {
-      "aspect": 3.069133,
+      "aspect": 0.32567,
       "width": 1000,
-      "height": 325.824901,
+      "height": 3070.594162,
       "tiles": {
-        "/media/images/lithography-stepper/optics_3d.png": {
+        "/media/images/lithography-stepper/stage-a-front-left.jpg": {
           "left": 0,
           "top": 0,
-          "width": 18.242089,
-          "height": 70.917373
+          "width": 49.6,
+          "height": 12.619707
+        },
+        "/media/images/lithography-stepper/stage-a-rear-left.jpg": {
+          "left": 50.4,
+          "top": 0,
+          "width": 49.6,
+          "height": 12.619707
+        },
+        "/media/images/lithography-stepper/stage-a-detail.jpg": {
+          "left": 0,
+          "top": 12.880243,
+          "width": 54.109091,
+          "height": 11.013563
+        },
+        "/media/images/lithography-stepper/cad-parts-v2.webp": {
+          "left": 54.909091,
+          "top": 12.880243,
+          "width": 45.090909,
+          "height": 11.013563
+        },
+        "/media/images/lithography-stepper/stage-b-front-left.jpg": {
+          "left": 0,
+          "top": 24.154342,
+          "width": 49.6,
+          "height": 12.619707
+        },
+        "/media/images/lithography-stepper/stage-b-rear-right.jpg": {
+          "left": 50.4,
+          "top": 24.154342,
+          "width": 49.6,
+          "height": 12.619707
+        },
+        "/media/images/lithography-stepper/stage-b-detail.png": {
+          "left": 0,
+          "top": 37.034585,
+          "width": 47.616,
+          "height": 12.599516
+        },
+        "/media/images/lithography-stepper/stage-b-parts-v2.webp": {
+          "left": 48.416,
+          "top": 37.034585,
+          "width": 51.584,
+          "height": 12.599516
+        },
+        "/media/images/dc-sputtering/design-c-front-right.png": {
+          "left": 0,
+          "top": 49.894637,
+          "width": 49.6,
+          "height": 15.143649
+        },
+        "/media/images/dc-sputtering/design-c-cutaway.png": {
+          "left": 50.4,
+          "top": 49.894637,
+          "width": 49.6,
+          "height": 15.143649
         },
         "/media/images/lithography-stepper/bench-build.jpg": {
-          "left": 19.042089,
-          "top": 0,
-          "width": 16.039843,
-          "height": 70.572445
+          "left": 0,
+          "top": 65.298822,
+          "width": 41.630535,
+          "height": 19.43609
         },
         "/media/images/lithography-stepper/uv-led-glow.jpg": {
-          "left": 35.881932,
-          "top": 0,
-          "width": 17.462918,
-          "height": 55.561207
+          "left": 42.430535,
+          "top": 65.298822,
+          "width": 57.569465,
+          "height": 19.43609
+        },
+        "/media/images/lithography-stepper/optics_3d.png": {
+          "left": 0,
+          "top": 84.995448,
+          "width": 36.373333,
+          "height": 15.004552
         },
         "/media/images/lithography-stepper/optics_3d_chip.png": {
-          "left": 54.144849,
-          "top": 0,
-          "width": 20.762788,
-          "height": 46.730757
-        },
-        "/media/images/lithography-stepper/stepper-studio.jpg": {
-          "left": 75.707637,
-          "top": 0,
-          "width": 24.292363,
-          "height": 46.59781
-        },
-        "/media/images/lithography-stepper/cad-parts-7x2.png": {
-          "left": 0,
-          "top": 73.37268,
-          "width": 30.365454,
-          "height": 26.62732
+          "left": 37.173333,
+          "top": 84.995448,
+          "width": 62.826667,
+          "height": 15.004552
         }
       }
     }
