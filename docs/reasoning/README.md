@@ -55,4 +55,4 @@ Interactive figures
 - Put the figure scripts in the post's folder and list them in front matter by file name:
   `scripts:` for classic scripts, `modules:` for ES modules (e.g. ones that import Three.js).
 - Place `<figure class="viz" data-viz="name" data-label="..."><div class="viz-stage"></div><figcaption>...</figcaption></figure>` where the figure goes.
-- `deep-dive-into-photonics/` is the worked example (`viz.js` for 2D canvas figures, `em-wave-3d.js` for Three.js).
+- `adventures-in-a-photonic-wonderland/` is the worked example (`viz.js` for 2D canvas figures, `em-wave-3d.js` for Three.js).

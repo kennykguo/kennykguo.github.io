@@ -1389,12 +1389,12 @@
   // Symmetric slab, distances in nm. Matching E and its slope at the edge
   // gives u = V cos(u) for TE0 and u = V sin(u) for TE1. The selected
   // thicknesses keep TE0 alone or TE0 and TE1 guided over the slider range.
-  function slabMode(wavelength, order = 0) {
-    const silicon = 3.48, glass = 1.44, halfWidth = order ? 160 : 80;
+  function slabMode(wavelength, order = 0, claddingIndex = 1.44) {
+    const silicon = 3.48, halfWidth = order ? 160 : 80;
     const shape = order ? Math.sin : Math.cos;
     function solve(lambda) {
       const k = 2 * Math.PI / lambda;
-      const V = k * halfWidth * Math.sqrt(silicon ** 2 - glass ** 2);
+      const V = k * halfWidth * Math.sqrt(silicon ** 2 - claddingIndex ** 2);
       let lo = order * Math.PI / 2, hi = lo + Math.PI / 2;
       for (let i = 0; i < 48; i++) {
         const u = (lo + hi) / 2;
@@ -1405,7 +1405,7 @@
       return { u, beta: Math.sqrt((silicon * k) ** 2 - (u / halfWidth) ** 2) };
     }
     const { u, beta } = solve(wavelength);
-    const decay = Math.sqrt(beta ** 2 - (2 * Math.PI * glass / wavelength) ** 2);
+    const decay = Math.sqrt(beta ** 2 - (2 * Math.PI * claddingIndex / wavelength) ** 2);
     // Coordinate measured from the centre. Each tail starts at its own edge.
     function field(x) {
       if (Math.abs(x) <= halfWidth) return shape(u * x / halfWidth);
@@ -1419,20 +1419,28 @@
 
   function evanescentField(figure) {
     const bar = makeControls(figure);
-    let wavelength = 1310, order = 0, mode = slabMode(wavelength);
+    const indices = { glass: 1.44, air: 1 };
+    let wavelength = 1310, order = 0, cladding = 'glass';
+    let mode = slabMode(wavelength, order, indices[cladding]);
     const anim = animate(figure, bar, draw);
     const view = makeCanvas(figure, { aspect: 0.55, minHeight: 304, maxHeight: 394 }, anim.redraw);
+    function updateMode() {
+      mode = slabMode(wavelength, order, indices[cladding]);
+      anim.redraw();
+    }
     segmented(bar, [[0, '160 nm · TE₀'], [1, '320 nm · TE₁']], order, value => {
       order = value;
-      mode = slabMode(wavelength, order);
       anim.t = 0;
-      anim.redraw();
+      updateMode();
+    });
+    segmented(bar, [['glass', 'glass'], ['air', 'air']], cladding, value => {
+      cladding = value;
+      updateMode();
     });
     slider(bar, 'wavelength', { min: 1200, max: 1600, step: 10, value: wavelength,
       format: v => v + ' nm' }, value => {
       wavelength = value;
-      mode = slabMode(wavelength, order);
-      anim.redraw();
+      updateMode();
     });
 
     function draw(t) {
@@ -1453,7 +1461,7 @@
       text(ctx, 'electric field', left, 21, { color: INK });
       text(ctx, order ? 'TE₁ · 1 node' : 'TE₀ · 0 nodes', right, 21, { align: 'right', color: INK });
       for (const sign of [-1, 1]) {
-        text(ctx, 'glass', X(sign * (400 + halfWidth) / 2), top + 15, { align: 'center' });
+        text(ctx, cladding, X(sign * (400 + halfWidth) / 2), top + 15, { align: 'center' });
       }
       text(ctx, w < 370 ? 'Si' : 'silicon', X(0), top + 15, { align: 'center', color: INK });
 

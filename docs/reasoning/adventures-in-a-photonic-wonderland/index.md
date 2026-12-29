@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "adventures in a photonic wonderland"
-date: 2026-10-16
+date: 2026-12-29
 description: Learning photonics from zero, starting with what a waveguide is
 scripts:
   - viz.js
@@ -63,6 +63,8 @@ Intuitively:
 - $$\nabla \times \vec{E} = -\partial \vec{B} / \partial t$$ means a changing $$\vec{B}$$ makes an $$\vec{E}$$ that curls around it.
 - $$\nabla \times \vec{B} = \mu_0 \varepsilon_0 \, \partial \vec{E} / \partial t$$ means a changing $$\vec{E}$$ makes a $$\vec{B}$$ that curls around it.
 
+### The wave equation
+
 From these equations, I can get something interesting:
 
 $$
@@ -77,6 +79,8 @@ What if I move the charge very slowly, or very fast? The equation still holds ei
   <div class="viz-stage"></div>
   <figcaption>One sharp jerk sends out one pulse and steady wiggling sends out a wave, both moving away at \(c\).</figcaption>
 </figure>
+
+### What does a plane wave look like?
 
 Let's look at the simplest solution to the wave equation, a **plane wave** travelling along $$z$$. The electric field points along $$x$$, the magnetic field along $$y$$, and both oscillate in step, at right angles to each other and to the direction of travel:
 
@@ -127,6 +131,8 @@ $$
 
 **Why a constant?** The height of the wave at any point depends only on the phase. Two places, or two moments, with the same phase have the same height and the same slope, so they're the same feature of the wave (look at the short pulse in the figure above with **phase fixed**, where the red dot stays on the same crest).
 
+### How fast does one crest move?
+
 Suppose we track the crest with phase $$0$$:
 
 $$
@@ -151,9 +157,7 @@ $$
 \boxed{v_p = \frac{dz}{dt} = \frac{\omega}{k}}
 $$
 
-Any other crest, $$kz - \omega t = C$$, gives $$z = (\omega t + C)/k$$ and the same speed.
-
-That's the **phase velocity**, the speed of the crests. In vacuum $$\omega / k = c$$. Since $$\omega = 2\pi f$$ and $$k = 2\pi / \lambda$$, this gives the familiar equation:
+Any other crest, $$kz - \omega t = C$$, gives $$z = (\omega t + C)/k$$ and the same speed. That's the **phase velocity**. In vacuum $$\omega / k = c$$. Since $$\omega = 2\pi f$$ and $$k = 2\pi / \lambda$$, this gives the familiar equation:
 
 $$
 v_p = f \lambda
@@ -182,6 +186,8 @@ $$
 $$
 
 It represents how many times more strongly the material responds to an electric field than empty space does. For vacuum $$\varepsilon_r = 1$$, and for glass it's about $$2.3$$.
+
+### What does permittivity have to do with the speed of light?
 
 **5. Refractive index.** The refractive index $$n$$ is defined as how many times slower the crests move in a material than in vacuum:
 
@@ -284,6 +290,8 @@ $$
 
 The data is much slower than the light. At $$50 \text{ Gb/s}$$ each bit lasts $$20 \text{ ps}$$.
 
+### How many frequencies are in one bit?
+
 One bit, a square pulse lasting $$T$$, contains a whole band of frequencies around $$f_c$$. Its spectrum (the Fourier transform of a square pulse) is a sinc shape centred on the carrier:
 
 $$
@@ -318,6 +326,8 @@ The data doesn't travel at the speed of the crests, but at the speed of the puls
 </figure>
 
 The pulse sits wherever those components line up and add in step. That location moves at the **group velocity**.
+
+### Beats and group velocity
 
 The simplest case is two waves with slightly different frequencies. Added together, they make **beats**, a fast wave inside a slowly varying envelope:
 
@@ -368,6 +378,8 @@ That's most of a bit slot, so neighbouring bits blur into each other, and a few 
 
 The smearing is predictable, so it can be undone, but only by adding something to every link. Either a spool of special fibre with the opposite dispersion, which adds loss and has to be matched to each link's length, or a signal-processing chip at the receiver that computes the blur back out, which burns power and adds delay. A datacenter has hundreds of thousands of links, so that cost multiplies. At $$1310 \text{ nm}$$, $$D \approx 0$$ and you skip it.
 
+### Why not use 1550 nm?
+
 Datacenter optics, including Lightmatter's photonic interconnects, work in the **O-band** around $$1310 \text{ nm}$$. Lightmatter's $$16$$-wavelength source, for example, is centred at $$1310 \text{ nm}$$ on standard single-mode fibre.
 
 - **Zero dispersion.** In the dispersion graph above, $$D$$ for standard single-mode fibre crosses zero at about $$1310 \text{ nm}$$. At that point pulses barely spread, and short links don't need dispersion compensation. When many wavelengths share one fibre, keeping all of them near zero dispersion matters even more.
@@ -383,33 +395,53 @@ How did I do the multiplication?
 Say I have a laser pointed into one end of a waveguide, and I'm measuring how much light comes out the other end. I'm going to take another waveguide, bend it into a circle and put it really close to the first one. The two don't touch.
 
 <figure>
-  <svg viewBox="0 0 360 159" width="100%" role="img" aria-label="Light travels right along a straight bus and couples across a small gap into a ring. It circulates counterclockwise and can couple back onto the bus." font-family="monospace" font-size="11" fill="currentColor">
-    <g stroke="currentColor" fill="none" stroke-width="6">
-      <path d="M12 124H348"/>
-      <circle cx="180" cy="66" r="46"/>
-    </g>
-    <path d="M52 117l13 7-13 7ZM295 117l13 7-13 7ZM187 13l-14 7 14 7ZM219 72l7-14 7 14Z"/>
-    <path d="M194 118l40-25h33" fill="none" stroke="currentColor" stroke-width=".8"/>
-    <text x="12" y="110">laser</text><text x="348" y="110" text-anchor="end">through</text>
-    <text x="180" y="70" text-anchor="middle">ring</text><text x="271" y="96">gap</text>
-    <text x="180" y="145" text-anchor="middle">bus waveguide</text>
-  </svg>
-  <figcaption>Top-down view of a microring resonator. The straight waveguide is called the bus.</figcaption>
+  <a href="images/all-pass-ring.svg"><img src="images/all-pass-ring.svg" loading="lazy" width="1213" height="967" style="width:32rem;height:auto" alt="Light travels to the right along the straight bus. Some couples into the ring below, travels clockwise and comes back to the same coupler."></a>
+  <figcaption>The straight waveguide is called the bus. \(E_i\) is the electric field I send into the input port on the left and \(E_t\) is the field I get out of the through port on the right. The coloured arrows are different wavelengths. For now just pick one.</figcaption>
 </figure>
+
+The dotted line is where the two waveguides come closest. This is called the **coupler**. I've exaggerated the gap quite a bit here. Follow the arrows clockwise around the ring. $$E_a$$ is the field just **after** the coupler and $$E_b$$ is the field just **before** it gets back to the coupler.
 
 ### How does light even get into the ring?
 
 I just spent an entire section explaining how light stays trapped in a waveguide. If all of it reflects back into the silicon, how does any of it get out?
 
-Going back to Snell's law, what we actually proved was that past the critical angle, there's no angle at which a wave can propagate away from the surface into the cladding. I never actually solved for what the electric field looks like in the cladding.
+Going back to Snell's law, what did we actually prove? That past the critical angle, there's no angle at which a wave can propagate away from the silicon into the glass. I never actually solved for what the electric field looks like in the glass.
 
-Say we have a flat boundary, with $$z$$ along the waveguide and $$x$$ pointing out of it. Call the component of the wave vector along the waveguide $$\beta$$. Remember that this component has to match on both sides of the boundary. In the cladding, with refractive index $$n_\text{clad}$$, we have
+### How close together can the crests get?
+
+Remember the black dots in the diagram for Snell's law? Those were the points where the crests met the surface. The dots had to line up on both sides.
+
+Say I shine a laser from inside the silicon straight at the glass, perpendicular to the surface. An entire crest hits the surface at once. Now I start tilting the laser. If I freeze time, I can see a whole bunch of crests intersecting the surface. The further I tilt the laser, the closer together those dots get.
+
+How close together can I get them on the glass side?
+
+Imagine drawing two parallel lines one wavelength apart on a piece of paper. Draw another line across both of them and measure the distance between the two intersections. The shortest distance I can possibly get is one wavelength, when I draw the line perpendicular to the crests.
+
+If that line is the surface of the silicon, the wave in the glass is now travelling parallel to it. **This is what happens at the critical angle.**
+
+The wavelength in silicon is shorter than it is in glass, so I can keep tilting the laser and get the dots even closer together on the silicon side. How's the glass supposed to match that spacing?
+
+### What has to match at the boundary?
+
+Let's put some math to this. Say $$z$$ runs along the waveguide and $$x$$ points out of the silicon into the glass. I'll call the component of the wave vector along the surface $$\beta$$. The distance between two consecutive dots is $$2\pi/\beta$$, so $$\beta$$ has to be the same on both sides.
+
+On the silicon side, if I measure the angle $$\theta$$ from the normal, I already know what $$\beta$$ is.
+
+$$
+\beta = n_\text{Si} k_0 \sin\theta
+$$
+
+On the glass side, the length of the wave vector is $$n_\text{clad}k_0$$. Call its component perpendicular to the surface $$k_x$$. By Pythagoras,
 
 $$
 k_x^2 + \beta^2 = (n_\text{clad}k_0)^2
 $$
 
-Past the critical angle, $$\beta$$ alone is already larger than $$n_\text{clad}k_0$$. So $$k_x^2$$ is negative. What does an imaginary wave vector even mean?
+As I tilt the laser, $$\beta$$ gets larger and $$k_x$$ gets smaller. At the critical angle, $$\beta = n_\text{clad}k_0$$ and $$k_x = 0$$. There's our wave travelling along the surface.
+
+### The evanescent field
+
+Tilt it a little further and $$k_x^2$$ is negative. What does it even mean for one component of the wave vector to be imaginary?
 
 Let's write $$k_x = i\alpha$$, where $$\alpha = \sqrt{\beta^2 - (n_\text{clad}k_0)^2}$$, and plug it into our plane wave. I'm using $$e^{i\theta} = \cos\theta + i\sin\theta$$ and taking the real part at the end.
 
@@ -420,45 +452,69 @@ E &= \text{Re}\left[E_0 e^{i(k_x x + \beta z - \omega t)}\right] \\
 \end{aligned}
 $$
 
-It's the exact same sinusoid travelling along the waveguide! Except as I move away from the silicon, the amplitude decays exponentially. The other solution grows exponentially all the way out to infinity, so we can discard it for an isolated waveguide.
+It's the exact same sinusoid travelling along the waveguide! Except as I move away from the silicon, the amplitude decays exponentially. The other solution grows exponentially all the way out to infinity, so we can discard it for an isolated waveguide. Same type of first principles thinking you see for the electron in a potential well from quantum mechanics.
 
-This is called an **evanescent field**. One thing I find pretty cool about this equation is that if I stand at the edge of the silicon and look out into the glass, the whole thing just bounces up and down.
+This is called an **evanescent field**.
 
-<figure class="viz" id="evanescent-field" data-viz="evanescent-field" data-label="Electric field across a silicon slab between two layers of glass. The fundamental mode oscillates as one lobe. The first higher mode in a thicker slab has two lobes and a stationary zero at the centre.">
+<figure class="viz" id="evanescent-field" data-viz="evanescent-field" data-label="Electric field across a silicon slab surrounded by glass or air. The fundamental mode oscillates as one lobe. The first higher mode in a thicker slab has two lobes and a stationary zero at the centre.">
   <div class="viz-stage"></div>
-  <figcaption>Imagine looking straight into the end of the waveguide. The shaded part is silicon. The black curve is the electric field at one instant and the dotted curves show its two extremes. The red dot is at the surface and the blue one is \(100\text{ nm}\) into the glass.</figcaption>
+  <figcaption>Imagine looking straight into the end of the waveguide. The shaded part is silicon. The black curve is the electric field at one instant and the dotted curves show its two extremes. The red dot is at the surface and the blue one is \(100\text{ nm}\) outside the silicon. Start with glass on both sides.</figcaption>
 </figure>
 
 Leave it on $$160\text{ nm}$$ for a second. Say I put one probe right at the surface and another $$100\text{ nm}$$ out. Which one sees the peak first?
 
-They see it at the exact same time. In the glass the distance from the surface only shows up in the exponential. I can move the second probe as far out as I want and all I've done is made the signal smaller. Move it the same distance *down* the waveguide and now I have to wait for the crest to get there.
+They see it at the exact same time. In the glass the distance from the surface only shows up in the exponential.
+
+### Guided modes and nodes
 
 Now switch to $$320\text{ nm}$$ and look right in the middle of the silicon. What would I measure if I put a third probe there?
 
-Zero. I could leave it there all day and I'd still read zero, even with light travelling down the waveguide! This is called a **node**. In the first example the entire field goes through zero twice a cycle, but there's nowhere inside the silicon where it *stays* zero.
+Zero. This is called a **node**. In the first example the entire field goes through zero twice a cycle, but there's nowhere inside the silicon where it *stays* zero.
 
-I can't just draw any field pattern I want inside the silicon. It has to join up with the exponentially decaying field on *both* sides. For the polarization shown here, the electric field and its slope have to match at each surface. Only certain patterns work. These are the [guided modes](https://www.pi.uni-bonn.de/linden/en/media/photonics.pdf/%40%40download/file/LectureNotes.pdf#page=98).
+I can't just draw any field pattern I want inside the silicon. It has to join up with the exponentially decaying field on *both* sides. For the polarization shown here, the electric field and its slope have to match at each surface. Only certain patterns work. These are the guided modes.
 
-The first one is the **fundamental mode**, $$\mathrm{TE}_0$$. TE stands for transverse electric, and the zero tells me how many nodes there are across the slab. For the wavelengths on the slider, the $$160\text{ nm}$$ slab can only guide this one TE mode. Double the thickness and I can still send $$\mathrm{TE}_0$$ through it, but now I can also send $$\mathrm{TE}_1$$, the one with a node in the middle.
+The first one is the **fundamental mode**, $$\mathrm{TE}_0$$. The zero tells me how many nodes there are across the slab. How many modes I can fit depends on the geometry of the waveguide.
 
-I have to be a bit careful saying the evanescent field doesn't carry any power. It carries power *along* the surface. In the glass, assuming no absorption, [as much energy flows back towards the silicon as flows out](https://light.ece.illinois.edu/ECE564/Research_Projects_files/Tirf_review.pdf#page=3) over a cycle. So on average I lose no power through the side of the waveguide.
+TE stands for **transverse electric**. In our slab the electric field oscillates along $$y$$, perpendicular to the direction the light travels down the waveguide ($$z$$).
 
-But remember how we figured out the speed of a pulse? We took two slightly different frequencies and looked at how quickly their crests got out of step with each other.
+### Does the evanescent field carry any power?
 
-Switch back to $$160\text{ nm}$$ and try changing the wavelength from $$1310$$ to $$1550\text{ nm}$$. The field $$100\text{ nm}$$ out goes from about $$33\%$$ to $$42\%$$ of the amplitude at the surface. In this [slab calculation](https://linqs.stanford.edu/EducationalModules/2026_QuantumHardware/m27.html) I deliberately kept the refractive indices of both materials constant.
+To figure out which way the energy is going I need the magnetic field too. In glass, the **Poynting vector**, $$\vec S = (\vec E \times \vec B)/\mu_0$$, tells me how much power is flowing per unit area and in which direction.
 
-So where's the change in group index coming from? At the longer wavelength more of the field extends into the glass. Even if neither material has any dispersion, the shape of the wave changes with frequency, which changes how quickly it accumulates phase going down the waveguide. This is [waveguide dispersion](https://www.rp-photonics.com/waveguide_dispersion.html). I can actually change how long it takes a pulse to get from one end to the other just by changing what's *outside* the silicon!
+The $$x$$ component of $$\vec S$$ keeps changing sign. Assuming no absorption, as much energy flows back towards the silicon as flows out over a cycle. The $$z$$ component, on the other hand, never goes negative. So the evanescent field carries power *along* the waveguide even though on average I lose no power through the side of it. If I walk across the aisle of a moving train and back, I'm right back in my seat but quite a bit further down the tracks.
 
-Now put another piece of silicon within that exponentially decaying field. The electric field is oscillating the electrons in the second piece of silicon as well. We've changed the boundary conditions. Light can transfer between the two waveguides.
+### Waveguide dispersion
+
+Go back to [the animation](#evanescent-field) and switch to $$160\text{ nm}$$ with glass on both sides. At $$1310\text{ nm}$$, the amplitude of the field $$100\text{ nm}$$ out is about $$33\%$$ of what it is at the surface. Move the slider to $$1550\text{ nm}$$ and it's $$42\%$$.
+
+Now look at the group index in the bottom right. It went from $$3.53$$ to $$3.45$$. How's that possible? I hardcoded the refractive index of silicon to be $$3.48$$ and glass to be $$1.44$$ for *every* wavelength.
+
+Well, what did I keep constant? The silicon is still $$160\text{ nm}$$ thick. But how thick is that in wavelengths? At the longer wavelength the same piece of silicon looks thinner and more of the field sticks out into the glass.
+
+Remember how we figured out the speed of a pulse? We took two slightly different frequencies and looked at how quickly their crests got out of step with each other. In the waveguide, the phase each one picks up over a distance $$L$$ is $$\beta L$$. So I can do the exact same calculation as before, replacing $$k$$ with $$\beta$$.
+
+$$
+v_g = \frac{d\omega}{d\beta}, \qquad n_g = c\frac{d\beta}{d\omega}
+$$
+
+In a big block of glass with a constant refractive index, $$\beta = n\omega/c$$. The slope is always $$n/c$$. In the waveguide I have to find the $$\beta$$ that makes the field inside the silicon match the decaying field on both sides. Do this for a bunch of frequencies and plot $$\beta$$ against $$\omega$$. The slope actually changes as I go along the curve! This is **waveguide dispersion**.
+
+Here's what I found pretty cool. Leave the wavelength at $$1550\text{ nm}$$ and switch the glass to air. The group index goes *up* to $$3.50$$. Say I send a pulse down $$1\text{ cm}$$ of this waveguide. It takes about $$115.0\text{ ps}$$ with glass on either side and $$116.7\text{ ps}$$ with air. I can change how long it takes the pulse to get to the other end just by changing what's *outside* the silicon!
+
+**The field sticking out of the silicon is part of the very same wave I said was trapped inside it, so what I put out there can change how fast the pulse travels down the waveguide.**
+
+### Coupling across the gap
+
+Now put another piece of silicon within that exponentially decaying field. The electric field is oscillating the electrons in the second piece of silicon as well (evanescent wave has non-zero electric field amplitude). Light can "transfer" between the two waveguides.
 
 <figure>
   <img src="ring-fdtd-field.png" loading="lazy" width="3200" height="1800" style="height:auto" alt="Simulated radial electric field around a silicon ring and across a slice of its waveguide. The field extends outside the rectangular silicon core.">
-  <figcaption>The electric field from a simulation in <a href="https://github.com/kennykguo/mrm-model/tree/32a2abb56402394310d16197a2616b3af06e8f1f/thermal-bank-mesh/fdtd-render">Meep</a> for an isolated ring. On the right, imagine slicing through the ring and looking into the waveguide. The dark outline is the silicon. You can see some red on the outside of it.</figcaption>
+  <figcaption>The electric field from a simulation in Meep for an isolated ring. On the right, imagine slicing through the ring and looking into the waveguide. The dark outline is the silicon. You can see some red on the outside of it.</figcaption>
 </figure>
 
 ### What happens after one lap?
 
-Imagine unrolling the ring into a straight line. Say I can fit exactly $$8$$ wavelengths along this line. If I start at a crest, I'll end at a crest. Glue the ends back together, and the light coming around the ring is perfectly in phase with the new light entering it.
+Imagine unrolling the ring into a straight line. Say I can fit exactly $$8$$ wavelengths along this line. If I start at a crest, I'll end at a crest. If the ends back come back together at the same amplitude, and the light coming around the ring is perfectly in phase with the new light entering it.
 
 What if I could fit $$8.5$$ wavelengths? Now I'd end at a trough. And after another lap I'd be back at a crest. So as I keep feeding light into the ring, the contributions from consecutive laps will tend to cancel each other out.
 
@@ -467,7 +523,7 @@ What if I could fit $$8.5$$ wavelengths? Now I'd end at a trough. And after anot
   <figcaption>The first four rows are the same length of waveguide. Follow the end of one row to the start of the next, then add the fields vertically. Try \(8\), \(8.5\) and \(9\) wavelengths. I've left out losses here.</figcaption>
 </figure>
 
-One subtlety. Which wavelength? I can't just take the wavelength in vacuum and divide by the refractive index of silicon. As we just saw, some of the field is in the oxide. The shape and dimensions of the waveguide matter as well.
+### Which wavelength fits around the ring?
 
 A pattern of fields that propagates down a uniform waveguide without changing its cross sectional shape is called a **mode**. We can solve Maxwell's equations on that cross section to get $$\beta$$ for a particular mode. We give $$\beta/k_0$$ a name, the **effective index** $$n_\text{eff}$$. So the distance between crests along the waveguide is
 
@@ -481,7 +537,7 @@ $$
 \phi = 2\pi m \quad\Longleftrightarrow\quad n_\text{eff} L = m\lambda_0
 $$
 
-This is **resonance**. The isolated ring simulation in Meep uses $$m = 89$$. For a radius of $$7.5\ \mu\text{m}$$, the circumference is about $$47.1\ \mu\text{m}$$. Divide by $$89$$ and each wavelength along the ring is only $$529\text{ nm}$$. The wavelength of that same light in vacuum was $$1338\text{ nm}$$.
+This is **resonance**.
 
 ### Why is it dark at the output when there's the most light in the ring?
 
@@ -489,35 +545,41 @@ I found this part a bit unintuitive. Suppose some light goes around the ring and
 
 There's a phase change I haven't accounted for yet. It happens when light crosses the gap.
 
-To see where it comes from, straighten out the small portion of the ring beside the bus. For simplicity take two identical parallel waveguides. There are two particularly nice ways for light to travel down the pair. The electric fields in the two guides can oscillate in phase, or exactly out of phase. Call these the even and odd modes.
+### Even and odd modes
 
-How would I get light in just the bottom waveguide? Add the two.
+This is probably the most unintuitive part, I couldn't think of a way to explain this without overcomplicating it. Here goes - The electric fields in the two guides can oscillate in phase, or exactly out of phase. Call these the even and odd modes. To see where it comes from, straighten out the small portion of the ring beside the bus. For simplicity take two identical parallel waveguides.
+
+How would I get light in just the top waveguide, i.e. the bus? Add the two.
 
 $$
 \frac{1}{2}\begin{pmatrix}1\\1\end{pmatrix}
-+ \frac{1}{2}\begin{pmatrix}-1\\1\end{pmatrix}
-= \begin{pmatrix}0\\1\end{pmatrix}
++ \frac{1}{2}\begin{pmatrix}1\\-1\end{pmatrix}
+= \begin{pmatrix}1\\0\end{pmatrix}
 $$
 
-The two modes have different field distributions in the gap, and slightly different propagation constants. So as they travel they get out of phase. This is basically beats again. Say one has accumulated a phase of $$\theta$$ more than the average, and the other $$\theta$$ less. Factoring out the phase common to both, the fields are now
+The two modes have different field distributions in the gap, and slightly different propagation constants. So as they travel they get out of phase. Say the even mode has accumulated a phase delay of $$\theta$$ more than the average, and the odd mode $$\theta$$ less.
+
+One small detail so the signs match my drawings. I can write the exact same wave as $$\cos(kz - \omega t)$$ or $$\cos(\omega t - kz)$$. I'm using the second one here, so travelling a distance $$z$$ gives me a factor of $$e^{-ikz}$$. Factoring out the phase common to both modes, the fields are
 
 $$
 \begin{aligned}
-E_\text{bottom} &= \frac{e^{i\theta}+e^{-i\theta}}{2} = \cos\theta \\
-E_\text{top} &= \frac{e^{i\theta}-e^{-i\theta}}{2} = i\sin\theta
+E_\text{bus} &= \frac{e^{-i\theta}+e^{i\theta}}{2} = \cos\theta \\
+E_\text{ring} &= \frac{e^{-i\theta}-e^{i\theta}}{2} = -i\sin\theta
 \end{aligned}
 $$
 
-The $$i$$ is pretty important. Light that crosses is a quarter cycle out of phase with light that goes straight. To get from the bus into the ring and back onto the bus, it has to cross **twice**. $$i^2 = -1$$. So at resonance all the contributions coming back out of the ring add up constructively with each other, and destructively with the light that went straight!
+The $$-i$$ is pretty important. Light that crosses is a quarter cycle out of phase with light that goes straight. To get from the bus into the ring and back onto the bus, it has to cross **twice**. $$(-i)^2 = -1$$. So at resonance all the contributions coming back out of the ring add up constructively with each other, and destructively with the light that went straight!
 
 ### How much light actually makes it through?
 
-Let's give the input field an amplitude of $$1$$. Call the fraction of the field that goes straight $$t = \cos\theta$$, and the fraction that crosses $$i\kappa = i\sin\theta$$. Power is proportional to the squared magnitude of the field, so $$t^2 + \kappa^2 = 1$$.
+Go back to the drawing at the start of this section. Let's give the input field $$E_i$$ an amplitude of $$1$$. At the coupler, the part that goes straight gets multiplied by $$t = \cos\theta$$ and the part that crosses by $$-i\kappa = -i\sin\theta$$. Power is proportional to the squared magnitude of the field, so $$t^2 + \kappa^2 = 1$$.
 
-Say the field keeps a fraction $$a$$ of its amplitude going around the ring, excluding the bus coupler. In one lap it gets multiplied by $$u = ae^{i\phi}$$. Let's count all the ways light gets to the output.
+Say the field keeps a fraction $$a$$ of its amplitude in one lap and picks up a phase delay $$\phi$$. So $$E_b = ae^{-i\phi} E_a$$. I used $$j$$ in the drawing for the same imaginary number I've been calling $$i$$.
+
+Call that whole factor $$u = ae^{-i\phi}$$. Let's count all the ways light gets to the through port.
 
 - Goes straight through. $$t$$
-- Crosses into the ring, goes around once, crosses back. $$(i\kappa)u(i\kappa) = -\kappa^2 u$$
+- Crosses into the ring, goes around once, crosses back. $$(-i\kappa)u(-i\kappa) = -\kappa^2 u$$
 - Goes around twice. It has to stay in the ring at the coupler once, so we get $$-\kappa^2 u(tu)$$
 - Goes around three times. $$-\kappa^2 u(tu)^2$$
 
@@ -525,10 +587,12 @@ It's a geometric series. With the laser left on long enough for the field to set
 
 $$
 \begin{aligned}
-E_\text{through} &= t - \kappa^2 u \left(1 + tu + (tu)^2 + \ldots\right) \\
+E_t &= t - \kappa^2 u \left(1 + tu + (tu)^2 + \ldots\right) \\
  &= t - \frac{(1-t^2)u}{1-tu} = \frac{t-u}{1-tu}
 \end{aligned}
 $$
+
+### Critical coupling
 
 At resonance $$u=a$$. If $$a=t$$, the numerator is zero and absolutely no light comes out the other end. This is called **critical coupling**.
 
@@ -542,20 +606,24 @@ But wait, where did all the energy go?
 We can do the same sum just *inside* the ring. To get there the light only has to cross once.
 
 $$
-E_\text{ring} = i\kappa\left(1 + tu + (tu)^2 + \ldots\right) = \frac{i\kappa}{1-tu}
+E_a = -i\kappa\left(1 + tu + (tu)^2 + \ldots\right) = \frac{-i\kappa}{1-tu}
 $$
 
-Try setting the loss to zero. $$a=1$$, so at resonance the field at the output is $$(t-1)/(1-t) = -1$$. The power is $$1$$. In fact if I take the magnitude squared of the expression above, I get $$1$$ at *every* wavelength. I can have a ton of light circulating in the ring and a power meter at the output wouldn't even tell me there's a ring there.
+Try setting the loss to zero. $$a=1$$, so at resonance the field at the output is $$(t-1)/(1-t) = -1$$. The power is $$1$$. In fact if I take the magnitude squared of $$E_t$$, I get $$1$$ at *every* wavelength. I can have a ton of light circulating in the ring and a power meter at the output wouldn't even tell me there's a ring there. That's where the name **all-pass** in the drawing comes from. All the wavelengths get through, even though their phases change.
 
 Now try critical coupling. With $$a=t$$ and $$\kappa^2=0.1$$, the circulating power at resonance is $$\kappa^2/(1-t^2)^2 = 1/\kappa^2 = 10$$ times the input power. For every $$1\text{ mW}$$ I send in, there's $$10\text{ mW}$$ circulating past a point in the ring. Lose $$10\%$$ of that every lap and I've accounted for the entire $$1\text{ mW}$$. I was counting the same light passing the same point multiple times.
 
-Some power gets absorbed and some scatters away. I can also deliberately take light out by putting a second waveguide on the other side of the ring. This is called an [add-drop ring](https://www.photonics.intec.ugent.be/download/pub_3105.pdf). If the second coupler keeps a fraction $$t_2$$ of the field in the ring, just include that factor in $$a$$. Now I can measure some of the circulating light at the **drop port**. We'll need this later.
+### The add-drop ring
+
+Some power gets absorbed and some scatters away. I can also deliberately take light out by putting a second waveguide on the other side of the ring. This is called an add-drop ring. Now I can measure some of the circulating light at the **drop port**. We'll need this later.
 
 ### How do I send a bit?
 
 So far I've been varying the wavelength of the laser. What I'd actually like to do is leave the laser alone and move the dip back and forth.
 
 Looking at $$m\lambda_0 = n_\text{eff}L$$, I could physically stretch the ring. Or I could change the refractive index. Remember all the way back when we modelled an electron bound to an atom as a mass on a spring? What if the electron was free to move around?
+
+### What happens if the electrons are free to move?
 
 For a free electron of effective mass $$m^*$$ and charge $$-e$$, take away the spring and ignore collisions for now. In an electric field $$E_0\cos\omega t$$,
 
@@ -573,7 +641,9 @@ $$
 
 Notice the negative sign! Since $$P = \varepsilon_0\chi E$$ and $$n^2 = 1 + \chi$$, adding free electrons actually *decreases* the refractive index. Holes contribute with the same sign since the charge gets squared.
 
-We can build a PN junction right into the waveguide. Where the p and n regions meet there's a region depleted of mobile electrons and holes. Increasing the reverse bias widens this region. Fewer free carriers where the light is travelling means a slightly higher effective index, and the [resonance shifts to a longer wavelength](https://www.photonics.intec.ugent.be/download/pub_2440.pdf). This is the **plasma dispersion effect**.
+### Moving the resonance with a PN junction
+
+We can build a PN junction right into the waveguide. Where the p and n regions meet there's a region depleted of mobile electrons and holes. Increasing the reverse bias widens this region. Fewer free carriers where the light is travelling means a slightly higher effective index, and the resonance shifts to a longer wavelength. This is the **plasma dispersion effect**.
 
 How much does it shift? Let's drop the subscript on the vacuum wavelength. Keep $$m$$ and $$L$$ fixed. The effective index changes both because I applied a voltage and because we're now looking for the resonance at a slightly different wavelength.
 
@@ -590,6 +660,8 @@ $$
 $$
 
 Somehow the group index from the pulse spreading section shows up again, even though I haven't sent a single pulse yet.
+
+### Where should I put the laser?
 
 <figure class="viz" data-viz="ring-bits" data-label="Two resonance dips shifted by 65 picometres and their transmitted powers at one fixed laser wavelength">
   <div class="viz-stage"></div>
@@ -610,6 +682,8 @@ Say I have two GPUs on different servers and I want to send the result of a comp
 
 So far we can send $$50\text{ Gb/s}$$ down this fibre. What if I wanted to send $$400\text{ Gb/s}$$? I could use $$8$$ fibres. But the more I/O I want off a chip, the more physical space I need along the edge of the package to attach all these fibres. There's only so much perimeter on a square.
 
+### Eight wavelengths on one waveguide
+
 What's especially nice about the ring is that in the process of figuring out how to turn light on and off, we ended up making something extremely selective about *which* light it turns on and off.
 
 Shine two lasers of slightly different wavelengths into the same waveguide. Put the first wavelength on the slope of the dip and the second one far away from the dip. Now send $$1011$$ to the ring. Looking at the first wavelength I'd see bright, dim, bright, bright. Looking at the second I'd just see a laser that's been on the entire time.
@@ -623,7 +697,9 @@ So put another ring right after the first one, tuned to the second laser. I can 
 
 This is **wavelength division multiplexing** (WDM). At the other end, separate the wavelengths *before* measuring the power. A ring with a drop port is already a wavelength filter. Tune it to one of the incoming wavelengths and send the dropped light to a photodiode. The photons absorbed in the photodiode create electron-hole pairs, which give us a current we can convert back into a voltage.
 
-In [Lightmatter's Passage EVK50](https://lightmatter.com/products/passage-evk50/), each end has a transmitter with $$8$$ modulators on one bus, and a receiver with $$8$$ channels of ring filters and photodetectors. Both ends can send data at the same time, through the *same fibre*. This is where the $$16$$ wavelengths I mentioned earlier come from.
+### How do I send light both ways down one fibre?
+
+In Lightmatter's Passage EVK50, each end has a transmitter with $$8$$ modulators on one bus, and a receiver with $$8$$ channels of ring filters and photodetectors. Both ends can send data at the same time, through the *same fibre*. This is where the $$16$$ wavelengths I mentioned earlier come from.
 
 <figure>
   <svg viewBox="0 0 360 126" width="100%" role="img" aria-label="Odd numbered channels go right at 400 gigabits per second. Even numbered channels go left at 400 gigabits per second. Neighbouring lines are 200 gigahertz apart." font-family="monospace" font-size="11">
@@ -636,7 +712,7 @@ In [Lightmatter's Passage EVK50](https://lightmatter.com/products/passage-evk50/
       <text x="43" y="101" fill="currentColor">2</text><text x="85" y="101" fill="currentColor">4</text><text x="337" y="101" fill="currentColor">16</text>
     </g>
   </svg>
-  <figcaption>Frequency increases to the right. The <a href="https://lightmatter.com/blog/doubling-down-worlds-first-16-%CE%BB-single-fiber-bidirectional-link-for-ai/">two sets of lasers</a> are offset by \(200\text{ GHz}\). Pick every other line and you get \(400\text{ GHz}\) spacing going one way. Each end uses a wavelength interleaver to connect its transmit and receive paths to the fibre.</figcaption>
+  <figcaption>Frequency increases to the right. The two sets of lasers are offset by \(200\text{ GHz}\). Pick every other line and you get \(400\text{ GHz}\) spacing going one way. Each end uses a wavelength interleaver to connect its transmit and receive paths to the fibre.</figcaption>
 </figure>
 
 Every $$20\text{ ps}$$ I can send $$8$$ bits and receive another $$8$$. That's $$400\text{ Gb/s}$$ in each direction, or $$800\text{ Gb/s}$$ if I add them up.
@@ -660,7 +736,9 @@ $$
 
 It's just the inverse of the time a pulse takes to go around the ring.
 
-Here's a pretty cool example. In [our model](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/docs/PARAMETERS.md) we used $$1.8\text{ THz}$$, the design target for an earlier Lightmatter ring. That works out to about $$0.56\text{ ps}$$ per lap. In the time it takes to send one bit, a pulse could go around the ring $$36$$ times.
+### What stops ring A from modulating laser E?
+
+Here's a pretty cool example. In our model we used $$1.8\text{ THz}$$, the design target for an earlier Lightmatter ring. That works out to about $$0.56\text{ ps}$$ per lap. In the time it takes to send one bit, a pulse could go around the ring $$36$$ times.
 
 The frequency difference between lasers A and H is $$7 \times 400\text{ GHz} = 2.8\text{ THz}$$. So the next resonance of ring A is actually *inside* the range of lasers we're using.
 
@@ -710,25 +788,15 @@ I have the luxury in a simulation of knowing exactly where the resonance is. Wha
 Remember the second waveguide we added to the ring? Put a photodiode at its drop port.
 
 <figure>
-  <svg viewBox="0 0 360 178" width="100%" role="img" aria-label="The bus carries data to the right. A second waveguide taps the ring at the top and sends light left to a monitor. The controller reads this photodiode and adjusts a heater inside the ring." font-family="monospace" font-size="11" fill="currentColor">
-    <g fill="none" stroke="currentColor" stroke-width="5">
-      <path d="M12 148H348M59 32H235"/>
-      <circle cx="181" cy="90" r="48"/>
-    </g>
-    <path d="M280 142l12 6-12 6ZM116 26l-12 6 12 6ZM223 95l6-12 6 12Z"/>
-    <path d="M152 105a33 33 0 1 1 58 0" fill="none" stroke="#d1453b" stroke-width="4"/>
-    <g stroke="currentColor" fill="none">
-      <path d="M28 23h31v18H28ZM10 77h95v26H10ZM43 41V77M105 90H148"/>
-      <path d="M40 71l3 6 3-6M141 87l7 3-7 3"/>
-    </g>
-    <g text-anchor="middle">
-      <text x="44" y="15">monitor</text><text x="44" y="36">PD</text>
-      <text x="57" y="94">controller</text><text x="181" y="94" fill="#bc392e">heater</text>
-    </g>
-    <text x="75" y="22">drop</text><text x="12" y="168">in</text><text x="348" y="168" text-anchor="end">through</text>
-  </svg>
-  <figcaption>The photodiode (PD) at the transmitter samples the light in the ring. The photodiode that reads the bits is all the way at the other end of the fibre.</figcaption>
+  <a href="images/add-drop-ring.svg"><img src="images/add-drop-ring.svg" loading="lazy" width="1236" height="1167" style="width:31rem;height:auto" alt="Light goes right across the top bus, clockwise around the ring and left along the second waveguide to a photodiode at the drop port."></a>
+  <figcaption>Follow the light halfway around the ring. Which way is it travelling at the bottom? To the left! That's why I put the monitor on the left. \(E_d\) is the field it sees. I could also send light in from the right through the add port, which I'm leaving unused.</figcaption>
 </figure>
+
+The little $$1$$ and $$2$$ on $$t$$ and $$\kappa$$ just tell me which coupler I'm at. Say both halves of the ring are identical. Each half gives me half the phase delay and keeps $$\sqrt{a}$$ of the amplitude. Multiply the two halves together and I'm back to $$ae^{-i\phi}$$. Except now, halfway through my lap, I also have to get past the second coupler. So I can reuse the entire calculation from section 2 by replacing $$a$$ with $$t_2 a$$.
+
+The photodiode here measures how much light I've taken out of the ring. The one that actually reads the bits is all the way at the other end of the fibre.
+
+### Which side of the peak am I on?
 
 As I slowly turn up the heater, the resonance sweeps past the laser. The most light drops into the photodiode when the two line up. This gives me a reference point.
 
@@ -755,13 +823,15 @@ $$
 
 Over one cycle in steady state, the electron ends up with the same kinetic energy it started with. But $$bv^2$$ is positive regardless of which way the electron is moving. The field has to keep supplying energy, which eventually goes into heating the lattice. This is **free carrier absorption**.
 
+### The feedback loop between light and heat
+
 So I have a circular dependency. I need the temperature to figure out how much light is circulating in the ring. I need to know how much light is circulating to figure out how much power is absorbed. And I need the absorbed power to figure out the temperature.
 
 Say the resonance is at a slightly shorter wavelength than the laser. A bit of heat moves it closer, so more light builds up, more gets absorbed and the ring heats up even more. On the other side of the laser the same bit of heat moves it further away and it absorbs less. All of a sudden which side of the peak I picked earlier matters quite a bit.
 
 ### What I ended up building
 
-[Here's the simulator](https://github.com/kennykguo/mrm-model). I wanted to be able to try different algorithms for keeping the rings aligned to their lasers, and have some idea of what would cause them to fail. My part of the project was modelling the transmitter side of the link. The controller gets sensor readings and can change the voltages on the heaters. I can separately look at what actually happened to all eight resonances.
+Here's the simulator. I wanted to be able to try different algorithms for keeping the rings aligned to their lasers, and have some idea of what would cause them to fail. My part of the project was modelling the transmitter side of the link. The controller gets sensor readings and can change the voltages on the heaters. I can separately look at what actually happened to all eight resonances.
 
 One thing I quite like about this problem is how far apart the time scales are. Say I take a $$1\ \mu\text{s}$$ step. In that one step, each ring has already sent $$50{,}000$$ bits. How do I figure out how hot the ring got without simulating every bit?
 
@@ -773,6 +843,8 @@ $$
 
 So I solve for the settled optical fields twice per wavelength and take a weighted average of the **powers**. Earlier I was adding electric fields because the waves were arriving at the same time. Here I'm adding up energy absorbed at different times. This approximation misses what happens during the transitions.
 
+### Why does a thermal model look like an RC circuit?
+
 For a single lump of silicon with heat capacity $$C$$, it takes $$C\Delta T$$ joules to raise its temperature by $$\Delta T$$. Say it loses heat to its surroundings at a rate proportional to the temperature difference, with thermal resistance $$R_\text{th}$$ in degrees per watt. Conservation of energy gives us
 
 $$
@@ -780,13 +852,22 @@ C\frac{dT}{dt} = P_\text{heater}+P_\text{abs}(T)
 -\frac{T-T_\text{surroundings}}{R_\text{th}}
 $$
 
-This is literally the equation for an RC circuit. Temperature difference is voltage, power is current and heat capacity is capacitance. I wanted to [see the heat paths in SPICE](https://github.com/kennykguo/mrm-model/tree/main/spice) as a separate way of checking the calculations.
+This is literally the equation for an RC circuit. Temperature difference is voltage, power is current and heat capacity is capacitance. I wanted to see the heat paths in SPICE as a separate way of checking the calculations.
 
 The actual model has a bunch of these paths. Heat from A's heater takes some time to get to A's waveguide, and even longer to get to B's. At each step we solve for a temperature and absorbed power that agree with each other. E.g. I can guess a temperature, compute the absorbed power at that temperature, then calculate how hot that amount of power would've made the ring. If I guessed $$135^\circ\text{C}$$ and got back $$136^\circ\text{C}$$, my guess was off. I can use the slope of that error to improve my guess and repeat. This is the idea behind Newton's method. There's a funny difference between the optics and the heat here. Light goes from A to B to C down the bus. Heat from C can make its way back to A.
 
+<figure>
+  <a href="images/self-heating.svg"><img src="images/self-heating.svg" loading="lazy" width="1438" height="878" style="width:100%;height:auto" alt="A change in temperature shifts the resonance relative to the laser. The circulating light changes, changing absorption and eventually the temperature again."></a>
+  <figcaption>Start at the top with the temperature of ring \(k\). Hold the laser wavelength \(\lambda_L\) fixed and move the resonance \(\lambda_r\). The difference between the two is the detuning, \(\Delta\lambda\).</figcaption>
+</figure>
+
+One detail I left out of my drawing of the add-drop ring. A bit of light can scatter backwards, so there can be light going clockwise ($$u$$) and counterclockwise ($$v$$). I'll get to this in section 6. Of the power lost inside the ring, only a fraction $$\eta$$ gets absorbed. Average over the bits and add up the contributions from each wavelength $$\ell$$ to get $$P_\text{abs}$$.
+
+On the left is the same RC equation again. Each $$x_m$$ is a temperature rise, with its own thermal resistance $$R_m$$ and time constant $$\tau_m$$. The dot means how quickly it's changing. Add the rises that make it to my ring to the base temperature and I'm back at the top of the drawing.
+
 ### What happens if I put another heater beside ring A?
 
-This was one of the [experiments](https://github.com/kennykguo/mrm-model/blob/main/experiments/nearby-heater-cycle-tlc.yaml) we ran. Start with all eight rings tuned, heat up the chip locally beside A, then let it cool down again. Leave the controller running the entire time. The extra heater is separate from the eight tuning heaters. The controller has no say in what it does.
+This was one of the experiments we ran. Start with all eight rings tuned, heat up the chip locally beside A, then let it cool down again. Leave the controller running the entire time. The extra heater is separate from the eight tuning heaters. The controller has no say in what it does.
 
 <figure class="viz" data-viz="heater-run" data-label="Simulated heater power, resonance detuning and optical modulation for the two rings nearest a cycling heat source">
   <div class="viz-stage"></div>
@@ -801,7 +882,9 @@ What voltage should I apply to the resistor at this point? Even if I could make 
 
 By the end of the experiment all eight rings were locked. Had I only looked at the final state I would've missed this entirely.
 
-One pretty big caveat. I don't have the exact geometry or material properties of Lightmatter's device. For example, on an earlier test chip, one of the [measured dips](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/docs/VALIDATION.md) was $$18\text{ dB}$$ deep. The simulation gave $$37\text{ dB}$$. That's the difference between letting through $$1.6\%$$ and $$0.02\%$$ of the light at resonance. Quite a bit off!
+### Did I couple too much light into the ring or too little?
+
+One pretty big caveat. I don't have the exact geometry or material properties of Lightmatter's device. For example, on an earlier test chip, one of the measured dips was $$18\text{ dB}$$ deep. The simulation gave $$37\text{ dB}$$. That's the difference between letting through $$1.6\%$$ and $$0.02\%$$ of the light at resonance. Quite a bit off!
 
 My first instinct would be to go back and adjust the coupling between the bus and the ring. Should I move them closer together or further apart?
 
@@ -825,11 +908,13 @@ $$
 
 I can still swap them! I could take an arbitrarily large number of measurements, fit this curve perfectly, and still have the exact same problem. In this simple model, as long as some light makes it through, I could tell the two cases apart by comparing the phase at resonance to the phase of the light I put in.
 
-I guess I should mention that I delegated quite a bit of the coding to Claude Code and Codex, including a lot of the work going through papers, presentations and patents to figure out [what numbers to put into the model](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/docs/PARAMETERS.md).
+### Where did the numbers come from?
+
+I guess I should mention that I delegated quite a bit of the coding to Claude Code and Codex, including a lot of the work going through papers, presentations and patents to figure out what numbers to put into the model.
 
 Some of these were given directly, e.g. the spacing between the lasers. For others there was a graph in a paper and the best we could do was estimate where a point was relative to the tick marks on the axes. What I found a bit trickier was figuring out what we could reasonably infer from those numbers.
 
-E.g. how big is the ring?
+### How big is the ring?
 
 I know how long it takes light to go around once. Multiplying by the group velocity should give me the circumference.
 
@@ -863,6 +948,8 @@ $$
 \frac{n^2\omega^2}{c^2}F=\beta^2 F
 $$
 
+### How do I turn a wave equation into a matrix?
+
 There's actually a pretty nice way to interpret this if you've taken linear algebra.
 
 Draw a grid over the picture and store the value of the field at every point in a really long vector. How do I take a derivative of a bunch of numbers? Take the slope between two adjacent points. To get the second derivative, take the difference between two adjacent slopes and divide by the spacing again.
@@ -875,6 +962,8 @@ $$
 Every term on the left hand side of the wave equation is now just a weighted sum of entries in my vector. So I can write the whole left hand side as a matrix multiplying the vector. And I'm asking for a vector where multiplying by this matrix gives me back the same vector scaled by some number.
 
 It's an eigenvalue problem! The eigenvector gives me the picture I wanted and the square root of the eigenvalue gives me $$\beta$$, the phase change per unit length.
+
+### From finite differences to finite elements
 
 What I just described is **finite differences**. The mode solver in the project uses **finite elements**. Imagine covering the cross section with little triangles, approximating the field with simple functions within each triangle and piecing them together along the edges. This is especially nice since I can make the triangles really small near the edges of the silicon. The actual calculation keeps track of the different directions of the fields as well.
 
@@ -896,11 +985,13 @@ The two modes travel with slightly different phase velocities. Go far enough dow
 
 It's in the other waveguide. If I kept going it'd come right back.
 
+### How much does the gap matter?
+
 The further apart the waveguides are, the less their fields overlap and the closer the two phase velocities get. For the ring I only have a very short distance over which the two waveguides are even close to each other before one of them curves away.
 
 <figure class="viz" data-viz="coupler-gap" data-label="Calculated fraction of light transferred from a straight waveguide to a ring at fourteen different gaps">
   <div class="viz-stage"></div>
-  <figcaption>One pass through the coupler at \(1310\text{ nm}\). These <a href="https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/mrm/data/extracted/coupling_rib160.json">points</a> were calculated from the overlap of the fields of a straight and a bent waveguide, assuming a width of \(400\text{ nm}\). The gap is measured edge to edge.</figcaption>
+  <figcaption>One pass through the coupler at \(1310\text{ nm}\). These points were calculated from the overlap of the fields of a straight and a bent waveguide, assuming a width of \(400\text{ nm}\). The gap is measured edge to edge.</figcaption>
 </figure>
 
 Going from $$100$$ to $$200\text{ nm}$$ brings the power transferred down from $$30.3\%$$ to $$8.3\%$$. So even if I got the radius right, being off by a tenth of a micron here would give me a completely different ring.
@@ -914,6 +1005,15 @@ So far I could've drawn an arrow on the ring indicating which way the light was 
 A small imperfection in the side of the waveguide can scatter some light back the way it came. This light can also go around the ring, build up constructively, couple back out into the bus and go all the way back towards the laser.
 
 With two waveguides I now have four ends I can get light out of. For each input the model solves for both circulating fields together, then figures out the field coming out of each of the four **ports**.
+
+<figure>
+  <a href="images/backscattering.svg"><img src="images/backscattering.svg" loading="lazy" width="1236" height="1017" style="width:32rem;height:auto" alt="Two scatterers on opposite sides of an add-drop ring mix the clockwise and counterclockwise waves. The two couplers connect the ring to the bus and monitor."></a>
+  <figcaption>Pick the little dot labelled \(\mathbf{x}\) and keep track of both fields there. \(D\) takes me a quarter of the way around the ring. At each diamond, \(S\), some light scatters backwards. So half a lap is \(H = DSD\).</figcaption>
+</figure>
+
+Read $$M = C_1 H C_2 H$$ from right to left. Half a lap, the bottom coupler, another half lap, the top coupler. I'm back at the dot. I still have to add in the new light from the laser, $$\mathbf{d}$$. So I'm solving $$\mathbf{x} = M\mathbf{x} + \mathbf{d}$$. It's the same geometric series from section 2, except now I have two numbers to keep track of and a matrix telling me what happens to them in one lap.
+
+### Why would one dip split into two?
 
 One thing I got wrong initially was that if I saw a resonance split into two dips, I thought one was for the light going clockwise and the other was for the light going counterclockwise.
 
@@ -942,6 +1042,8 @@ P = kA\frac{T_\text{hot}-T_\text{cold}}{L}
 $$
 
 This is **Fourier's law**. The thermal conductivity $$k$$ tells me how good the material is at conducting heat. So the thermal resistance from section 4 is actually just $$L/(kA)$$.
+
+### The heat equation
 
 Now cut a little cube out of the slab, mentally. How much hotter does it get in the next second? Add up the power entering through all six faces, subtract whatever leaves and add whatever power is generated inside the cube itself. Divide by the heat capacity of the cube.
 
@@ -998,13 +1100,24 @@ I spent a surprisingly long time on the weights in this equation. Say after a mi
   <figcaption>Turn a heater on, then off. Both of these examples would eventually warm up by \(10^\circ\text{C}\) if I left the heater on. Try leaving it on for only a microsecond. I've picked the time constants just to illustrate the difference.</figcaption>
 </figure>
 
+### Why do I need more than one time constant?
+
 In the chip there's heat spreading locally around the waveguide, through the oxide, down into the substrate and out through the package. A single exponential does a pretty poor job of describing all of this. The idea was to approximate each response with a sum of exponentials. Now I only need to remember a few numbers from the previous time step.
+
+<figure>
+  <a href="images/thermal-path.svg"><img src="images/thermal-path.svg" loading="lazy" width="1392" height="981" style="width:100%;height:auto" alt="One thermal RC cell above four cells in series, each representing a different time scale in the response to the same heat source."></a>
+  <figcaption>Say I put in \(P\) watts. Each \(x\) is the temperature difference across one cell. Add them up and I get \(T_j - T_\text{base}\). Each cell has its own time constant \(\tau = RC\).</figcaption>
+</figure>
+
+What's a bit weird about this drawing is that the exact same current goes through all four cells. How does the package already know I turned on the heater? I just took a sum of exponentials and drew a circuit that gives me that sum. The labels under the cells are there to give some intuition for the different time scales. I wouldn't put a thermometer at the boundary between two layers and expect to read the voltage at the corresponding point in this circuit.
+
+### Can I get away with simulating just one ring?
 
 Which brings me to a question I had to go back and ask after going through all of this. Which of these calculations was I actually running?
 
 One shortcut was to simulate a single ring and ask how hot the material got $$50\ \mu\text{m}$$ away, where the next ring would be. But there's a pretty obvious difference between doing this and actually putting another ring there, along with its heater, electrical contacts, etc.
 
-In the [3D simulation with all eight rings](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/mrm/data/extracted/thermal_rom_inring_noundercut_160.json), a milliwatt at A eventually warmed B by about $$0.021^\circ\text{C}$$. The single ring calculation gave $$0.024^\circ\text{C}$$ at the same distance. Across the pairs we checked, the largest difference during heating was $$13.89\%$$ of the corresponding final rise from the single ring calculation. We'd set a limit of $$10\%$$.
+In the 3D simulation with all eight rings, a milliwatt at A eventually warmed B by about $$0.021^\circ\text{C}$$. The single ring calculation gave $$0.024^\circ\text{C}$$ at the same distance. Across the pairs we checked, the largest difference during heating was $$13.89\%$$ of the corresponding final rise from the single ring calculation. We'd set a limit of $$10\%$$.
 
 I'm still allowed to add temperature rises. The problem is I changed the chip I was calculating them on! Even the way it was divided up into little pieces changed.
 
@@ -1019,6 +1132,8 @@ Say I'm slowly increasing the voltage on a heater. As the ring gets hotter the r
 I actually got this backwards. I was thinking $$P=I^2R$$. But what am I holding constant? I'm supplying a voltage, so the current goes down and $$P=V^2/R$$ goes down as well.
 
 Now shine a laser into the ring. As I heat it up and the resonance gets closer to the laser, the additional power absorbed from the light can more than make up for both the decrease in heater power and the extra heat escaping into the surroundings.
+
+### Three temperatures, two stable ones
 
 <figure class="viz" data-viz="ring-equilibria" data-label="Ring temperature versus heater setting with two stable branches and an unstable middle branch">
   <div class="viz-stage"></div>
@@ -1103,6 +1218,8 @@ Where'd the other half go? I dissipated it in the resistor. And when I discharge
 
 So assuming it has time to fully charge and discharge, the first pattern generates four times as much switching heat as the second one. This is why the simulator takes in both the fraction of ones and how often the bits change.
 
+### Does the ring have time to settle?
+
 At $$50\text{ Gb/s}$$ I've given myself $$20\text{ ps}$$ to do all of this. Does the voltage even get to where I want it to?
 
 <figure class="viz" data-viz="bit-patterns" data-label="Junction voltage and transmitted optical power during two repeating eight-bit patterns">
@@ -1115,6 +1232,8 @@ Look at the first one in the sequence of four ones. Why does the optical power g
 Think back to how we got the dip in the first place. I'm adding the light coming straight down the bus to the light coming back out of the ring. When I change the voltage, there's still light in the ring from the previous bit. I've changed how much phase it'll pick up on its next lap. It'll take a few laps for the field coming out of the ring to settle into its new relationship with the field in the bus. In the meantime they can interfere a little less destructively than they eventually will.
 
 There's another effect here I hadn't really considered. Removing free carriers changes how much light is absorbed as well. If I lose less light each lap, all else being equal, light stays in the ring longer. So by changing the voltage I can change how long the ring remembers the previous bit.
+
+### How far off was my estimate of the heat?
 
 Here's a comparison using the waveform model for this post. Using the two settled levels I'd get $$242.1\ \mu\text{W}$$ out of the bus on average for both patterns. Following the voltage and the optical field through each bit gives $$248.3\ \mu\text{W}$$ for the alternating bits and $$243.8\ \mu\text{W}$$ for the groups of four.
 
@@ -1141,6 +1260,17 @@ Pick a time to read the bit and draw a vertical line. How much room do I have be
 
 I think the easiest way to explain how the simulator works is to pause it and try to advance it by one microsecond.
 
+<figure>
+  <a href="images/ring-bank.svg"><img src="images/ring-bank.svg" loading="lazy" width="3264" height="1285" style="width:100%;height:auto" alt="Eight rings share a bus. Ring D is enlarged to show the data driver, heater, monitor photodiode, two directions of circulation and heat flowing through the common chip."></a>
+  <figcaption>I've blown up D so I could fit everything on it. All eight rings have the same connections. The laser bank on the left puts all the wavelengths on the same bus (WDM). The receiver is on the right.</figcaption>
+</figure>
+
+There are two completely different reasons I'd apply a voltage to D. To send a bit, the driver puts one of two voltages across the PN junction. Say I send ten ones in a row. The voltage stays high the entire time. That's what NRZ (non-return-to-zero) means.
+
+To tune the ring, the digital to analog converter (DAC) takes a number from the controller and sets the heater voltage. All eight heaters draw from the same supply. Going the other way, the monitor photodiode (PD) produces a current and the analog to digital converter (ADC) turns the measurement back into a number.
+
+CW and CCW are the two directions light can go around the ring. The two backscatterers are the diamonds from section 6. Down at the bottom is the piece of silicon all eight rings share. The aggressor heaters are the extra heaters from the experiment in section 4. I can read the temperature at the die sensor, but what I actually want to know is how hot the waveguide in D is.
+
 Say I just changed the voltage on A's heater. I know how hot all eight rings were a microsecond ago. I can figure out what the laser is doing, how much power the heater is putting out, how much heat is left over from earlier, etc. Now I want to do the calculation from section 8 for A.
 
 What am I going to do about the heat coming from B? I haven't even figured out how much light makes it past A yet.
@@ -1153,11 +1283,18 @@ I was confused as to why I'd ever need to go through the rings a second time. Di
 
 It did. But when I calculated A's temperature I was still using an old value for the heat coming from B. And even for B, the light arriving down the bus and the heat arriving through the silicon are two separate inputs. I can go through the bank again with better estimates for the heat, starting from the same point in time.
 
+<figure>
+  <a href="images/solving-the-bank.svg"><img src="images/solving-the-bank.svg" loading="lazy" width="1930" height="966" style="width:100%;height:auto" alt="Two calculations of the same time step. Light propagates from A to H in both. The second calculation uses the absorbed powers estimated in the first to update the heating of ring D."></a>
+  <figcaption>Follow D down the page. \(P_\text{in}\) is the light reaching each ring and \(P_\text{abs}\) is how much of it gets absorbed. The orange lines show which estimates I'm using for the heat coming from the other seven rings.</figcaption>
+</figure>
+
+The $$h > 1$$ in the drawing is for when I let the simulator take several clock ticks in one step. Say I take a step from $$5$$ to $$9\ \mu\text{s}$$. Both $$T_D^{(1)}$$ and $$T_D^{(2)}$$ are estimates of D's temperature at $$9\ \mu\text{s}$$. The first one gives me a better guess for the second. I haven't advanced the clock to $$13\ \mu\text{s}$$.
+
 The default simulation does one pass. How much error does that introduce? One way of checking is to take smaller time steps and see if I get the same result. I'll come back to this.
 
 ### What can I actually measure?
 
-I can look at a ring in the [3D viewer](https://github.com/kennykguo/mrm-model/tree/main/webviz) and see how far its resonance is from the laser. It'd be pretty convenient if I could do this on the actual chip.
+I can look at a ring in the 3D viewer and see how far its resonance is from the laser. It'd be pretty convenient if I could do this on the actual chip.
 
 What I have at the drop port is a photodiode. Say it produces $$0.8\text{ A}$$ per watt and I'm dropping $$10\ \mu\text{W}$$. That's $$8\ \mu\text{A}$$. Let that current charge a capacitor for $$2\ \mu\text{s}$$ and I've collected $$16\text{ pC}$$ of charge. I can measure the voltage on the capacitor and convert that into a number.
 
@@ -1166,6 +1303,8 @@ I've also just averaged over $$100{,}000$$ bits. This photodiode has a very diff
 There's a small current even in the dark, noise in how much charge I collect and only so many distinct voltages the analog to digital converter can distinguish. And say the number goes down. Did the ring move away from resonance? Did the laser get dimmer? Did another ring further up the bus start taking some of my light?
 
 Even how I generate the laser fluctuations matters. Say I know the distribution of the laser frequency after $$100$$ seconds and after $$101$$ seconds. Why can't I just sample from each of those distributions? If the laser's been slowly drifting upwards for $$100$$ seconds, the next second's worth of drift starts from wherever I ended up. I could get both distributions perfectly right and have the laser jumping all over the place.
+
+### How old is the measurement?
 
 In one setup the monitor collects charge for $$2\ \mu\text{s}$$ and takes another $$2\ \mu\text{s}$$ to deliver the reading. The controller runs every $$10\ \mu\text{s}$$. If I miss a reading by a microsecond I have to wait until the next time I run to use it. There's a delay in applying the new heater voltage as well.
 
@@ -1182,21 +1321,29 @@ So some of the variation is shared across a chip and some of it is local to each
   <figcaption>In this <a href="sampled-banks.csv">experiment</a> the voltage swing sending data on A goes to zero at \(6\text{ ms}\) and comes back at \(8\text{ ms}\). Each line is ring A on a different simulated chip. I'm plotting the difference between the optical powers for a one and a zero divided by the input power, averaged over \(100\ \mu\text{s}\).</figcaption>
 </figure>
 
+### Did turning off the data cause the failure?
+
 Five of the eight chips finished with all eight rings locked. It's tempting to conclude the other three had trouble recovering from the interruption.
 
 Look at the eighth chip. Before I even turned the data off, the difference between a one and a zero on A was already about $$1\%$$ of the input power. Look at the fourth one. It was actually doing considerably better *after* the interruption.
 
 What I'd want to do next is take the exact same eight chips, with the same noise and fabrication errors and run the whole experiment again without ever turning the data off. This is one of the reasons for keeping the description of the device, what I do to it during an experiment and the algorithm setting the heater voltages separate.
 
+### Running the same experiment in parallel
+
 Computationally it's a lot easier to simulate A on two different chips at the same time than A and B on the same chip. So that's how the work gets split up between CPU threads. There's a Python implementation I can step through and a version compiled with Numba for running a bunch of these experiments.
 
-There's another fairly useful thing you can do once you've recorded exactly what was measured. Feed the same sequence of readings into a [Verilog simulation](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/tests/hdl/test_hdl_replay.py) of the arithmetic that updates the heater settings. I can check, down to the last bit, whether it asks for the same voltage as the fixed precision calculation in Python.
+### Do Verilog and Python ask for the same voltage?
+
+There's another fairly useful thing you can do once you've recorded exactly what was measured. Feed the same sequence of readings into a Verilog simulation of the arithmetic that updates the heater settings. I can check, down to the last bit, whether it asks for the same voltage as the fixed precision calculation in Python.
 
 ## Section 12 - how wrong is my simulation?
 
 At some point I wanted to be able to open up LTspice and actually see the resistors and capacitors. I have a much easier time convincing myself that a capacitor is discharging through a resistor than I do looking at a bunch of weights being multiplied by temperatures in Python.
 
-One nice side effect of having a [second implementation in LTspice](https://github.com/kennykguo/mrm-model/tree/main/spice) is I can give both simulators the exact same problem.
+One nice side effect of having a second implementation in LTspice is I can give both simulators the exact same problem.
+
+### What happens if I take smaller time steps?
 
 Say I suddenly lose $$0.5\text{ dB}$$ of light at the input to the chip. Less light gets absorbed, the ring cools down and the resonance moves. Where's the resonance one microsecond later?
 
@@ -1212,7 +1359,7 @@ Say I know the cold resonance of a ring is $$7.6\text{ nm}$$ away from the laser
 
 There's also a slightly annoying problem with fitting a bunch of parameters at once. If my heater is too weak and I overestimate how much the refractive index changes with temperature, I could still get the right wavelength shift per volt. Then I go and fix the heater model and all of a sudden my simulation gets worse. The optical and heater equations have both changed since an earlier fit, so we stopped using that fitted version by default.
 
-These are a few of the [measurements that were kept aside](https://github.com/kennykguo/mrm-model/blob/32a2abb56402394310d16197a2616b3af06e8f1f/docs/VALIDATION.md) to compare against afterwards.
+These are a few of the measurements that were kept aside to compare against afterwards.
 
 | Test | Chip | Model |
 | --- | ---: | ---: |
